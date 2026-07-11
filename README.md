@@ -324,6 +324,17 @@ source "$TOOLKIT_CONFIG"
 You can edit `config/config.test.sh` to simulate edge cases (e.g., extremely low `BACKUP_RETENTION`, missing directories) without affecting production data.
 
 ---
+## Deployment
+
+This toolkit is designed for installation on any Ubuntu/Debian server.
+
+**Local Testing:** Fully validated on WSL2 and VirtualBox Ubuntu 22.04 using the included `run_tests.sh` harness.
+
+**Production Path:** The `setup.sh` installer creates system directories at `/opt/toolkit/`, installs cron jobs with proper `PATH` and log redirection, and verifies the cron daemon. See [Installation](#installation) for the manual steps.
+
+**Why no live VPS screenshot?** The toolkit is intentionally generic — it is meant to be dropped onto any existing application server (your data pipeline, a web server, a database host) and maintain it. It does not require its own dedicated infrastructure to prove value.
+
+---
 
 ## Troubleshooting
 
